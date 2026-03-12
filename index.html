@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>User Registration</title>
+</head>
+
+<body style="font-family: Arial; background-color: #f2f2f2; text-align:center;">
+
+<h2 style="color:blue;">User Registration Form</h2>
+
+<form action="/submit" method="POST" onsubmit="return validateForm()"
+style="background:white; padding:20px; width:300px; margin:auto; border-radius:10px;">
+
+<label>Name:</label><br>
+<input type="text" id="name" name="name"><br><br>
+
+<label>Email:</label><br>
+<input type="text" id="email" name="email"><br><br>
+
+<label>Age:</label><br>
+<input type="number" id="age" name="age"><br><br>
+
+<label>Password:</label><br>
+<input type="password" id="password" name="password"><br><br>
+
+<button type="submit" style="background:green;color:white;padding:10px;border:none;">
+Submit
+</button>
+
+</form>
+<script>
+function validateForm() {
+
+let name = document.getElementById("name").value;
+let email = document.getElementById("email").value;
+let age = document.getElementById("age").value;
+let password = document.getElementById("password").value;
+
+if(name == "" || email == "" || age == "" || password == ""){
+alert("All fields must be filled!");
+return false;
+}
+
+if(age < 18){
+alert("Age must be above 18");
+return false;
+}
+
+return true;
+}
+</script>
